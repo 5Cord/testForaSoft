@@ -169,8 +169,9 @@ Vite слушает все интерфейсы (`host: true`). На друго�
 
 ## Демо
 
-- 🎥 Видео-демо: _добавьте ссылку_
-- 🖼️ Скриншоты: _добавьте изображения_
+<video src="src/assets/demo_video/demo_foraSoft.mp4" controls width="100%"></video>
+
+> Если плеер не отображается в просмотрщике, видео можно открыть здесь: [demo_foraSoft.mp4](src/assets/demo_video/demo_foraSoft.mp4)
 
 ---
 
