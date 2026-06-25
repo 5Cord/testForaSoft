@@ -216,7 +216,46 @@
   gap: 10px;
   align-items: center;
   justify-content: center;
+  flex-wrap: wrap;
   padding: 8px;
+}
+
+/* Видеосетка: число колонок задаётся инлайном (динамически), остальное — здесь */
+.video-stage {
+  position: relative;
+  flex: 1;
+  min-height: 0;
+}
+.video-grid {
+  display: grid;
+  gap: 12px;
+  width: 100%;
+  height: 100%;
+  grid-auto-rows: 1fr;
+}
+/* Ячейка делит доступную высоту/ширину поровну и центрирует плитку */
+.video-cell {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 0;
+  min-height: 0;
+}
+/* Плитка сохраняет соотношение 16:9 и вписывается в ячейку (без растяжения) */
+.video-tile {
+  position: relative;
+  aspect-ratio: 16 / 9;
+  height: 100%;
+  width: auto;
+  max-width: 100%;
+  max-height: 100%;
+  background: #101019;
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  overflow: hidden;
+  display: flex;
+  align-items: center;
+  justify-content: center;
 }
 .actions-spacer {
   width: 1px;
@@ -314,4 +353,57 @@
 }
 .chat-form .btn-primary {
   padding: 0 14px;
+}
+
+/* ─────────── Адаптив: ниже 1024px — раскладка в столбик ─────────── */
+@media (max-width: 1024px) {
+  .room {
+    flex-direction: column;
+    height: auto;
+    min-height: 100vh;
+  }
+  .participants,
+  .center,
+  .chat {
+    width: 100%;
+  }
+  /* Видео — наверх, затем участники, затем чат */
+  .center {
+    order: -1;
+  }
+  .participants {
+    max-height: 180px;
+  }
+  .chat {
+    height: 65vh;
+  }
+  /* Видеоплитки — в один столбец */
+  .video-stage {
+    flex: none;
+  }
+  .video-grid {
+    grid-template-columns: 1fr !important;
+    height: auto;
+    grid-auto-rows: auto;
+  }
+  /* Высота не фиксирована — плитка тянется по ширине, сохраняя 16:9 */
+  .video-tile {
+    width: 100%;
+    height: auto;
+    max-height: none;
+  }
+}
+
+@media (max-width: 560px) {
+  .room {
+    padding: 8px;
+    gap: 8px;
+  }
+  .card {
+    padding: 24px;
+  }
+  .btn-icon {
+    width: 46px;
+    height: 46px;
+  }
 }

@@ -32,21 +32,10 @@ function VideoTile({
   const showVideo = stream && isCamOn
 
   return (
-    <div
-      style={{
-        position: 'relative',
-        background: '#101019',
-        border: '1px solid var(--border)',
-        borderRadius: 'var(--radius)',
-        overflow: 'hidden',
-        aspectRatio: '16/9',
-        display: 'flex',
-        alignItems: 'center',
-        justifyContent: 'center',
-      }}
-    >
-      {/* video всегда смонтирован, чтобы srcObject не терялся при выкл/вкл камеры */}
-      <video
+    <div className="video-cell">
+      <div className="video-tile">
+        {/* video всегда смонтирован, чтобы srcObject не терялся при выкл/вкл камеры */}
+        <video
         ref={videoRef}
         autoPlay
         playsInline
@@ -111,6 +100,7 @@ function VideoTile({
           {isLocal ? ' (вы)' : ''}
         </span>
       </div>
+      </div>
     </div>
   )
 }
@@ -137,10 +127,11 @@ export function VideoGrid({
   const onPlayFailed = useCallback(() => setNeedsPlay(true), [])
 
   const total = 1 + remoteStreams.size
-  const cols = total <= 1 ? 1 : 2
+  // 1–2 участника — в один столбец (видео крупнее), 3–4 — в две колонки
+  const cols = total <= 2 ? 1 : 2
 
   return (
-    <div style={{ position: 'relative', flex: 1, minHeight: 0 }}>
+    <div className="video-stage">
       {needsPlay && (
         <div
           style={{
@@ -171,14 +162,8 @@ export function VideoGrid({
         </div>
       )}
       <div
-        style={{
-          display: 'grid',
-          gridTemplateColumns: `repeat(${cols}, 1fr)`,
-          gap: 12,
-          width: '100%',
-          height: '100%',
-          alignContent: 'center',
-        }}
+        className="video-grid"
+        style={{ gridTemplateColumns: `repeat(${cols}, 1fr)` }}
       >
         <VideoTile
           stream={localStream}
