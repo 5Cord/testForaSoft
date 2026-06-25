@@ -4,16 +4,23 @@ const http = require('http')
 const cors = require('cors')
 const { Server } = require('socket.io')
 
-const PORT = 3001
+const PORT = Number(process.env.PORT) || 3001
 
-// Разрешаем localhost и приватные LAN-диапазоны (любой scheme/порт) — для
-// тестирования с других устройств в Wi-Fi сети по https://<ip>:5173
+// Дополнительные разрешённые origin'ы (например, прод-домен фронтенда),
+// через запятую: CLIENT_ORIGINS="https://app.example.com,https://www.example.com"
+const EXTRA_ORIGINS = (process.env.CLIENT_ORIGINS || '')
+  .split(',')
+  .map((s) => s.trim())
+  .filter(Boolean)
+
+// По умолчанию разрешаем localhost и приватные LAN-диапазоны (любой scheme/порт) —
+// для тестирования с других устройств в Wi-Fi сети по https://<ip>:5173
 const ORIGIN_RE =
   /^https?:\/\/(localhost|127\.0\.0\.1|10\.\d+\.\d+\.\d+|192\.168\.\d+\.\d+|172\.(1[6-9]|2\d|3[01])\.\d+\.\d+)(:\d+)?$/
 
 function corsOrigin(origin, callback) {
   // origin отсутствует у запросов не из браузера (например, тесты) — пропускаем
-  if (!origin || ORIGIN_RE.test(origin)) {
+  if (!origin || ORIGIN_RE.test(origin) || EXTRA_ORIGINS.includes(origin)) {
     return callback(null, true)
   }
   callback(new Error(`CORS: origin не разрешён — ${origin}`))

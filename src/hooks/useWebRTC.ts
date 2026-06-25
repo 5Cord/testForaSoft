@@ -2,8 +2,16 @@ import { useEffect, useRef, useState } from 'react'
 import type { Socket } from 'socket.io-client'
 import type { Participant } from '../types'
 
+// STUN-серверы из env (через запятую), по умолчанию — публичный Google STUN
+const STUN_URLS = String(
+  import.meta.env.VITE_STUN_URLS ?? 'stun:stun.l.google.com:19302'
+)
+  .split(',')
+  .map((s) => s.trim())
+  .filter(Boolean)
+
 const ICE_CONFIG: RTCConfiguration = {
-  iceServers: [{ urls: 'stun:stun.l.google.com:19302' }],
+  iceServers: [{ urls: STUN_URLS }],
 }
 
 interface Props {
